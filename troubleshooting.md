@@ -42,7 +42,7 @@ then for example:
 you may also need to defrag the drive.
 
 
-### ***I have an error about /qemu-7.0.0/accel/accel-softmmu.c:82:accel_init_ops_interfaces: assertion failed: (ops != NULL)***
+### ***I have an error about /qemu-7.0.0/accel/accel-softmmu.c:82:accel_init_ops_interfaces: assertion failed: (ops != NULL) or my VM doesn't work mysteriously***
 
 do the following below.
 

@@ -55,3 +55,40 @@ For Ubuntu/Debian Based it should be placed inside `/usr/share/vgabios/`, the co
 and make sure to rename <RENAME TO YOUR ROM> to what you named your ROM.
   
 7) Then your ROM should be all patched and good to go!
+
+### GPU
+
+1) Add every PCI device which has to do with your graphics card to the VM.
+
+<img src=https://user-images.githubusercontent.com/77298458/144713848-a7918b97-5e1c-4961-b9ec-a9fc1259d777.png width="70%"/>
+
+
+  2) Pass through your audio device and your USB controller.
+  
+<img src=https://user-images.githubusercontent.com/77298458/144714016-bf504808-f7ff-4a2f-b533-540d596e794c.png width="70%"/>
+  
+  3) usb redirect any usb devices that are having issues, i would redirect your headset for headset users and the mouse.
+  add hardware > usb host device > the desired device
+
+ ### 4) USB redirect with evdev
+
+[archwiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Passing_keyboard/mouse_via_Evdev)
+
+*USB Host Redirection example*
+  
+  <img src=https://user-images.githubusercontent.com/68661602/150458011-ba7da45d-dfd9-41fe-a7e4-901a2aa0c433.png width="70%"/>
+
+  5) Remember the ROM we patched? Well we're gonna use it now. 
+
+  6) Edit the XML of each passed through PCI device that has to do with your GPU and add the line 
+  <br/> ``<rom file="/var/lib/libvirt/vbios/<ROMFILE>.rom"/>``. <br/>
+  Make sure to rename ROMFILE to what you named your ROM.
+
+<img src=https://user-images.githubusercontent.com/77298458/144714606-ac7d7cfe-b567-492a-a863-08557a58b5c8.png width="70%"/>
+
+  7) Lastly, remove every spice/qxl device from your virtual machine
+	Note: Only do this after getting the proper drivers from windows update, otherwise your GPU will not work inside the VM.
+
+<img src=https://user-images.githubusercontent.com/77298458/144714841-974cdf8e-57ef-448f-ae2a-cd45809ddae2.png width="70%"/>
+
+  8) If you are using an NVIDIA graphics card, add these lines to your XML overview.

@@ -36,7 +36,7 @@ just simply follow the instructions on how to save the vbios in linux, do not wr
 
 2) Once you have your rom downloaded, type in ``sudo pacman -S bless`` to download the hex editor to patch your rom.
   
-3) Open your ROM with the Bless hex editor, and as muta says: "This is where the real arcane s#!% happens."
+3) Open your ROM with the Bless hex editor, as a Sith once said: "This is where the fun begins."
   
 4) Press CTRL + F to search, and search for "VIDEO" as text.
 

@@ -22,7 +22,7 @@ then do some google-fu ``site:techpowerup.com  <vbios goes here>``
 
 ### AMD Users
 
-[You would have to try this tool, haven't tried it because I do not have an AMD gpu; sorry.](https://andrealmeid.com/post/2020-05-01-vbios2/)
+[You would have to try this tool, this does indeed work.](https://andrealmeid.com/post/2020-05-01-vbios2/)
 just simply follow the instructions on how to save the vbios in linux, do not write.
 
 ### Patching your ROM

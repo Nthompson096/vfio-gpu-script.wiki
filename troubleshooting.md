@@ -54,3 +54,5 @@ Also be sure to chmod +x binary as an executable as sudo.
 	hexdump -ve '1/1 "%.2x"' ./qemu-system-x86_64 |
 	sed -e 's/424f4348/434f4348/g' -e 's/42585043/44585043/g' |
 	xxd -r -p > ./qemu-system-x86_64-pass
+
+This was pointed out in my guide, [here](https://github.com/Nthompson096/vfio-gpu-script#for-fedora)

@@ -224,19 +224,6 @@ for the semiconductor info and serial number, cannot find the serial number? The
 	
 You also need to patch the binary of qemu-system-x86_64, you can cp the file inside a new dir from /usr/bin/qemu-system-x86_64 to a new file such as /home/"username"/patch/qemu/qemu-system-x86_64, or you may keep it inside it's current directory with a new name such as the one listed above for safe keeping; be sure to run sudo.
 
-***I have an error about /qemu-7.0.0/accel/accel-softmmu.c:82:accel_init_ops_interfaces: assertion failed: (ops != NULL)***
-
-do the following below.
-
-Here is a shell command script, save the script and run the script as root (sudo) if you are running it inside /usr/bin, otherwise save it to where you copied the emulator; edit the values when needed.
-Also be sure to chmod +x binary as an executable as sudo.
-
-	#!/bin/bash
-	
-	hexdump -ve '1/1 "%.2x"' ./qemu-system-x86_64 |
-	sed -e 's/424f4348/434f4348/g' -e 's/42585043/44585043/g' |
-	xxd -r -p > ./qemu-system-x86_64-pass
-
 ### after all is done and you dual-boot
 
 If you want use gparted to delete the ntfs volume, recovery volume; anything microsoft (except the efi-partitons, unless if that's mounted somewhere else in linux, don't touch the linux partitions), when finished delete the bios options to boot from windows with efibootmgr; be sure to resize the disk accordingly.

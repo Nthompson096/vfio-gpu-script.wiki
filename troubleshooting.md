@@ -40,3 +40,17 @@ then for example:
 `chkdsk G: /F /R`
 
 you may also need to defrag the drive.
+
+
+### ***I have an error about /qemu-7.0.0/accel/accel-softmmu.c:82:accel_init_ops_interfaces: assertion failed: (ops != NULL)***
+
+do the following below.
+
+Here is a shell command script, save the script and run the script as root (sudo) if you are running it inside /usr/bin, otherwise save it to where you copied the emulator; edit the values when needed.
+Also be sure to chmod +x binary as an executable as sudo.
+
+	#!/bin/bash
+	
+	hexdump -ve '1/1 "%.2x"' ./qemu-system-x86_64 |
+	sed -e 's/424f4348/434f4348/g' -e 's/42585043/44585043/g' |
+	xxd -r -p > ./qemu-system-x86_64-pass

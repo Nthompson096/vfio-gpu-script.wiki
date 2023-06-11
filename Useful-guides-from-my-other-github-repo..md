@@ -236,22 +236,6 @@ Also be sure to chmod +x binary as an executable as sudo.
 	hexdump -ve '1/1 "%.2x"' ./qemu-system-x86_64 |
 	sed -e 's/424f4348/434f4348/g' -e 's/42585043/44585043/g' |
 	xxd -r -p > ./qemu-system-x86_64-pass
-    
-### Editing hooks
-
-This is usefull for people who want to name their VMs to something other than win10.
-
-1) Edit the hooks script by typing 
-
-
-		sudo nano /etc/libvirt/hooks/qemu
-
-
-2) On the line with the if then statement, add in ``|| [[ $OBJECT == "RENAME TO YOUR VM" ]]`` before the ``;``.
-
-<img src=https://user-images.githubusercontent.com/77298458/144715662-f66088d0-d0b7-44f7-a515-2df7419af11e.png width="70%"/>
-
-3) Now you should be good to turn on your VM! On Windows drivers will auto install.
 
 ### after all is done and you dual-boot
 

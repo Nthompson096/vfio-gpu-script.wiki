@@ -70,7 +70,7 @@ and make sure to rename <RENAME TO YOUR ROM> to what you named your ROM.
   3) usb redirect any usb devices that are having issues, i would redirect your headset for headset users and the mouse.
   add hardware > usb host device > the desired device
 
- ### 4) USB redirect with evdev
+  4) USB redirect with evdev
 
 [archwiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Passing_keyboard/mouse_via_Evdev)
 

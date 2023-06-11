@@ -92,3 +92,177 @@ and make sure to rename <RENAME TO YOUR ROM> to what you named your ROM.
 <img src=https://user-images.githubusercontent.com/77298458/144714841-974cdf8e-57ef-448f-ae2a-cd45809ddae2.png width="70%"/>
 
   8) If you are using an NVIDIA graphics card, add these lines to your XML overview.
+
+  8) If you are using an NVIDIA graphics card, add these lines to your XML overview. Also this could be used to hide your VM so I would go ahead an add anyway, be sure to turn ON hyper-v in windows features.
+  
+<img src=https://user-images.githubusercontent.com/68661602/150457603-8bb1662e-ba13-4a07-baad-7666bebb6088.png width="70%"/>
+
+  ### Features:
+
+	   </os>
+	   <features>
+	   <acpi/>
+	   <apic/>
+	   <hyperv mode="custom">
+	   <relaxed state="on"/>
+	   <vapic state="on"/>
+	   <spinlocks state="on" retries="8191"/>
+	   <vpindex state="on"/>
+	   <runtime state="on"/>
+	   <synic state="on"/>
+	   <reset state="on"/>
+	   </hyperv>
+	   <kvm>
+	   <hidden state="on"/>
+	   </kvm>
+	   <vmport state="off"/>
+	   <ioapic driver="kvm"/>
+	   </features>
+
+To make sure virtual machine is not found in the VM set feature hypervisor off like so under CPU:
+	   
+	   <cpu mode="host-passthrough" check="none" migratable="on">
+	   <topology sockets="1" dies="1" cores="2" threads="2"/>
+	   <feature policy="disable" name="hypervisor"/>
+	   </cpu>
+	   
+Be aware that you'd have to edit the amount of core/socks/threads to reflect on the amount of vcpu placments like so
+
+  	   <vcpu placement="static">4</vcpu>
+	   
+and that ```<feature policy="disable" name="hypervisor"/>``` hides the hypervisor.
+	   
+clock settings:
+	   
+	   <clock offset="localtime">
+	   <timer name="rtc" tickpolicy="catchup"/>
+	   <timer name="pit" tickpolicy="delay"/>
+	   <timer name="hpet" present="no"/>
+	   <timer name="hypervclock" present="yes"/>
+	   </clock>
+	
+  for clock offset, you can either use windows localtime or linux UTC; if you're having issues with localtime set the <br>
+  offset of the clock to UTC and vise versa. more info found [Here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/virtualization_administration_guide/sect-virtualization-tips_and_tricks-libvirt_managed_timers).
+If you wanted to hide virtualization inside task manager, which wouldn't hurt keep this code as is or remove:
+`<feature policy="disable" name="hypervisor"/>` Under `<CPU>`
+
+[and for the sake of it, here's a windows 11 example, do copy paste if you want and feel free to use.](https://raw.githubusercontent.com/Nthompson096/KVM-GPU-Passthrough/main/copy-paste-example.xml)
+
+## I want to change my smbios.
+
+	<sysinfo type="smbios">
+	<bios>
+	<entry name="vendor">Fake BIOS Vendor</entry>
+	<entry name="version">Fake BIOS Version</entry>
+	</bios>
+	<system>
+	<entry name="manufacturer">Fake Manufacturer</entry>
+	<entry name="product">Fake Product</entry>
+	</system>
+	</sysinfo>
+	<!-- other XML nodes -->
+	<os>
+	<!-- other XML nodes -->
+	<smbios mode="sysinfo"/>
+	</os>
+	
+More info can be found out on this; [here](https://libvirt.org/formatdomain.html#smbios-system-information).
+
+### notice the sata connections?
+
+These would be used for a Hard Drive pass though, basically handing off your hard drive to the vm.
+the process is the same as usb-host, just add the hard drive by selecting storage than manage and the path, usually it starts with /dev/sxx; a good example is /dev/sdc
+you can find info about this using sudo fdisk -l, I would be careful about handing off hard drives this way and to not edit the xml docs, just boot up virt-manager and remove the hard drive, DO NOT DELETE WHEN ASKED; just remove the storage device.
+
+## For people having issues with games such as red dead 2 Enter this value here inside the XML document for your new/current VM:
+
+The first part which is the domain
+	
+	<domain xmlns:qemu="http://libvirt.org/schemas/domain/qemu/1.0" type="kvm">
+
+Specifically add in this part;
+
+	xmlns:qemu="http://libvirt.org/schemas/domain/qemu/1.0"
+
+	
+The Emulator Path, edit accordingly.
+	
+    <pm>
+    <suspend-to-mem enabled="no"/>
+    <suspend-to-disk enabled="no"/>
+    </pm>
+    <devices>
+    <emulator>/path/to/qemu-system-x86_64-pass</emulator>
+	
+	
+And the QEMU Command Line
+	
+    <qemu:commandline>
+    <qemu:arg value="-smbios"/>
+    <qemu:arg value="type=2,manufacturer=ASRock,product=X470 Taichi,version=AM4,serial=S4M88119"/>
+    <qemu:arg value="-smbios"/>
+    <qemu:arg value="type=4,manufacturer=AMD,version=1000"/>
+    <qemu:arg value="-smbios"/>
+    <qemu:arg value="type=17,manufacturer=Micron"/>
+    </qemu:commandline>
+	
+
+Also do not forgot to set your smbios mode to host like so if all else fails:
+
+    <smbios mode="host"/>
+    </os>
+
+You can use other manufacturers such as gigabyte, asus, etc; if you want to reflect on your physical motherboard be sure to look at the specs at the website of the manufacturer, usually found at the motherboards website (usually it's the CPU and stuff) after pulling up 
+	
+	sudo dmidecode -t 2 
+
+and 
+	
+	lspci
+ 
+for the semiconductor info and serial number, cannot find the serial number? Then it shouldn't matter much and you can use the value provided or open her up (welcome to the real world) and look for a sticker.
+	
+You also need to patch the binary of qemu-system-x86_64, you can cp the file inside a new dir from /usr/bin/qemu-system-x86_64 to a new file such as /home/"username"/patch/qemu/qemu-system-x86_64, or you may keep it inside it's current directory with a new name such as the one listed above for safe keeping; be sure to run sudo.
+
+***I have an error about /qemu-7.0.0/accel/accel-softmmu.c:82:accel_init_ops_interfaces: assertion failed: (ops != NULL)***
+
+do the following below.
+
+Here is a shell command script, save the script and run the script as root (sudo) if you are running it inside /usr/bin, otherwise save it to where you copied the emulator; edit the values when needed.
+Also be sure to chmod +x binary as an executable as sudo.
+
+	#!/bin/bash
+	
+	hexdump -ve '1/1 "%.2x"' ./qemu-system-x86_64 |
+	sed -e 's/424f4348/434f4348/g' -e 's/42585043/44585043/g' |
+	xxd -r -p > ./qemu-system-x86_64-pass
+    
+### Editing hooks
+
+This is usefull for people who want to name their VMs to something other than win10.
+
+1) Edit the hooks script by typing 
+
+
+		sudo nano /etc/libvirt/hooks/qemu
+
+
+2) On the line with the if then statement, add in ``|| [[ $OBJECT == "RENAME TO YOUR VM" ]]`` before the ``;``.
+
+<img src=https://user-images.githubusercontent.com/77298458/144715662-f66088d0-d0b7-44f7-a515-2df7419af11e.png width="70%"/>
+
+3) Now you should be good to turn on your VM! On Windows drivers will auto install.
+
+### after all is done and you dual-boot
+
+If you want use gparted to delete the ntfs volume, recovery volume; anything microsoft (except the efi-partitons, unless if that's mounted somewhere else in linux, don't touch the linux partitions), when finished delete the bios options to boot from windows with efibootmgr; be sure to resize the disk accordingly.
+
+view entries with efibootmgr:
+
+	efibootmgr -v
+
+
+then delete the entry with
+
+
+	efibootmgr -b # -B #

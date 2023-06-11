@@ -1,1 +1,0 @@
-Welcome to the troubleshooting guide, will post stuff [here](https://github.com/Nthompson096/vfio-gpu-script/wiki/troubleshooting)

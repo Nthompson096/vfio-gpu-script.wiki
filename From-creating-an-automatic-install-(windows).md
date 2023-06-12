@@ -1,4 +1,4 @@
-First you'll need an answer file; luckily I have one [here already laid out for you](https://raw.githubusercontent.com/Nthompson096/windows-10-automated/main/autounattend.xml) you can follow the rest of the guide [here honestly](https://github.com/Nthompson096/windows-10-automated/wiki/automatic-windows-10-guide); when finished, basically place everything inside the windows ISO file and it should automate the install for you; only got this to work with BIOS so you'll need to switch to UEFI. You have two options for this.
+First you'll need an answer file; luckily I have one [here already laid out for you](https://raw.githubusercontent.com/Nthompson096/windows-10-automated/main/autounattend.xml) you can follow the rest of the guide [here honestly](https://github.com/Nthompson096/windows-10-automated/wiki/automatic-windows-10-guide#windows-1110-setup-and-the-likes); when finished, basically place everything inside the windows ISO file and it should automate the install for you; only got this to work with BIOS so you'll need to switch to UEFI. You have two options for this.
 
 * Force off two times (recommended because windows can miss the shift key)
 * Shift key
@@ -71,4 +71,4 @@ Validating and converting a Windows image:
 
 	dism /Get-WimInfo /Wimfile:<path_to_wim_file> and dism /Export-Image /SourceImageFile:<source_file> /DestinationImageFile:<destination_file> /Compress:Max /CheckIntegrity
 
-For more detailed instructions please read the rest of the [article](https://github.com/Nthompson096/windows-10-automated/wiki/automatic-windows-10-guide).
+For more detailed instructions please read the rest of the [article](https://github.com/Nthompson096/windows-10-automated/wiki/automatic-windows-10-guide#windows-1110-setup-and-the-likes).

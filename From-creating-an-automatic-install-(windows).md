@@ -53,4 +53,4 @@ Validating and converting a Windows image:
 
 	dism /Get-WimInfo /Wimfile:<path_to_wim_file> and dism /Export-Image /SourceImageFile:<source_file> /DestinationImageFile:<destination_file> /Compress:Max /CheckIntegrity
 
-For more detailed instructions please read the rest of the article.
+For more detailed instructions please read the rest of the [article](https://github.com/Nthompson096/windows-10-automated/wiki/automatic-windows-10-guide).

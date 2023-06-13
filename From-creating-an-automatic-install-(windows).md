@@ -13,32 +13,14 @@ Then you'll need to insert the following into the XML file
 ### TL;DR
 That wiki provides instructions and commands for various tasks related to Windows installations and operations. Here is a summary of the key points:
 
-**Extracting a WIM file**
+### Open the WIM inside the ADK
 
-You can extract a Windows Imaging Format (WIM) file using different methods:
-Using the DISM tool:
-Open Command Prompt or PowerShell as an administrator.
-Run the command: 
-	
-	dism /mount-wim /wimfile:<path_to_wim_file> /index:<image_index> /mountdir:<target_directory>
-
-Using 7-Zip:
-
-Install and open 7-Zip.
-Navigate to the location of the WIM file.
-Double-click the WIM file and extract the desired files.
-
-Using PowerShell:
-
-Open PowerShell as an administrator.
-Run the command: 
-
-	Mount-WindowsImage -ImagePath <path_to_wim_file> -Index <image_index> -Path <target_directory>
+open up a WIM inside the ADK (listed below) that's not inside the ISO (store it inside the desktop), if you have already, download the answer file or create your own; select the windows edition, and associate the WIM with the answer file. It will ask you to create a catalog, click yes.
 
 **Converting BIOS to UEFI**
 
 To convert a BIOS installation to UEFI, follow the instructions provided in the mentioned link: [Convert Legacy BIOS to UEFI.](https://web.archive.org/web/20221015050220/https://www.maketecheasier.com/convert-legacy-bios-uefi-windows10/)
-The process involves using the mbr2gpt command in the command prompt.
+The process involves using the mbr2gpt command in the command prompt while in windows diagnostics mode.
 
 **Automated Windows 11/10 Installation**
 
@@ -71,4 +53,4 @@ Validating and converting a Windows image:
 
 	dism /Get-WimInfo /Wimfile:<path_to_wim_file> and dism /Export-Image /SourceImageFile:<source_file> /DestinationImageFile:<destination_file> /Compress:Max /CheckIntegrity
 
-For more detailed instructions please read the rest of the [article](https://github.com/Nthompson096/windows-10-automated/wiki/automatic-windows-10-guide#windows-1110-setup-and-the-likes).
+For more detailed instructions please read the rest of the article.

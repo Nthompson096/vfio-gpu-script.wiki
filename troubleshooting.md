@@ -6,6 +6,8 @@ Next i need you to boot into the VM with the GPU still passed though and to chec
 
 After that you should be good to go.
 
+***Sidenote; it would be highly recommended to pass though your mice and keyboard last and to remove all the spice stuff last that way your graphics card can get installed with windows update.***
+
 ### HELP!! My VM is not booting, it bsod's instantly!
 
 Strange... did you try host-model mode in cpu configurations?

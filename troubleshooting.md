@@ -12,6 +12,11 @@ After that you should be good to go.
 
 Strange... did you try host-model mode in cpu configurations?
 
+You may also try placing this inside your modprobe file kvm.conf
+
+	options kvm ignore_msrs=1
+
+And it will boot successfully!
 
 ### Proton has failed to start
 

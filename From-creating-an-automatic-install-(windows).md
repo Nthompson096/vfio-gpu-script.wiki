@@ -37,9 +37,13 @@ Save the answer file as autounattend.xml and include it in the ISO or on a USB d
 
 Various commands are provided for different tasks, including:
 
-Mounting an ISO file in Linux: 
+Mounting and extracting an ISO file in Linux: 
 
-	mount -o loop <image>.iso /mnt/iso
+     mount -o loop <image>.iso /mnt/iso
+
+<br>
+
+     sudo cp -r /mnt/iso/* /path/to/dir
 
 Creating an ISO file in Linux (MBR): 
 

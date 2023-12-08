@@ -63,3 +63,13 @@ Also be sure to chmod +x binary as an executable as sudo.
 	xxd -r -p > ./qemu-system-x86_64-pass
 
 This was pointed out in my guide, [here](https://github.com/Nthompson096/vfio-gpu-script#patching-your-qemu-binary)
+
+### My display manager is not booting
+
+If you are using an older gigabyte motherboard; disable CSM as it tries boot into the card you may be passing though.
+For example according to `dmidecode -t 2` I have:
+
+        Manufacturer: Gigabyte Technology Co., Ltd.
+        Product Name: AB350M-Gaming 3-CF
+
+If you still have issues and suspect it's CSM you should probably disable that feature.

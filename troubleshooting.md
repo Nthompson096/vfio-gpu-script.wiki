@@ -72,4 +72,4 @@ For example according to `dmidecode -t 2` I have:
         Manufacturer: Gigabyte Technology Co., Ltd.
         Product Name: AB350M-Gaming 3-CF
 
-If you still have issues and suspect it's CSM you should probably disable that feature.
+If you still have issues and suspect it's CSM you should probably disable that feature. Sometimes CSM is enabled again after a pacman update, I have no idea why that happens though; if someone can figure this out for me feel free to tell me.

@@ -174,7 +174,7 @@ you can find info about this using sudo fdisk -l, I would be careful about handi
 
 ## For people having issues with games such as red dead 2 Enter this value here inside the XML document for your new/current VM:
 
-The first part which is the domain
+The first part which is the domain under metadata
 	
 	<domain xmlns:qemu="http://libvirt.org/schemas/domain/qemu/1.0" type="kvm">
 

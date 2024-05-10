@@ -239,3 +239,19 @@ then delete the entry with
 # Bonus Scream driver
 
 [Scream driver passthough with arch linux. good for those who don't want to use USB.](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Passing_audio_from_virtual_machine_to_host_via_Scream)
+
+Install the scream driver, for windows 11/EFI you'll need to set the date to 2022 or earlier.
+
+Place this inside your XML:
+
+	  <shmem name='scream-ivshmem'>
+	    <model type='ivshmem-plain'/>
+	    <size unit='M'>2</size>
+	  </shmem>
+
+Registry editing, you'll need to edit this value.
+
+	[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\CI\Policy]
+	"UpgradedSystem"=dword:00000001
+
+Then you should be all set.

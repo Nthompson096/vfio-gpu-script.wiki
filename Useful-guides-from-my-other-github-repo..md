@@ -238,4 +238,4 @@ then delete the entry with
 
 # Bonus Scream driver
 
-[Scream driver passthough with arch linux. good for those who don't want to use USB.](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Passing_VM_audio_to_host_via_Scream)
+[Scream driver passthough with arch linux. good for those who don't want to use USB.](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Passing_audio_from_virtual_machine_to_host_via_Scream)

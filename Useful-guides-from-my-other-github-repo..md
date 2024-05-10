@@ -255,3 +255,28 @@ Registry editing, you'll need to edit this value.
 	"UpgradedSystem"=dword:00000001
 
 Then you should be all set.
+
+# Passing though other devices VIA OVMF (USB)
+
+https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Passing_keyboard/mouse_via_Evdev
+
+For your mouse, you can change ctrl+ctrl for grabbing the mouse and keyboard or leave it as it.
+
+    <input type='evdev'>
+	      <source dev='/dev/input/by-id/MOUSE_NAME'/>
+	    </input>
+	    <input type='evdev'>
+	      <source dev='/dev/input/by-id/KEYBOARD_NAME' grab='all' repeat='on' grabToggle='ctrl-ctrl'/>
+	    </input>
+
+Your virtual mouse and keyboard; place this inside the XML doc for the VM.
+
+                <input type='mouse' bus='virtio'/>
+		<input type='keyboard' bus='virtio'/>
+
+
+The device input by-id has to be an event, example:
+
+      /dev/input/by-id/usb-Corsair_Corsair_Gaming_K65_LUX_RGB_Keyboard_0B032027AEBD15015626BFDEF5001945-if01-event-kbd
+
+     /dev/input/by-id/usb-SteelSeries_SteelSeries_Rival_100_Dell_China-if01-event-mouse

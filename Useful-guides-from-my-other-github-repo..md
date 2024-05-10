@@ -261,6 +261,7 @@ Then you should be all set.
 https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Passing_keyboard/mouse_via_Evdev
 
 For your mouse, you can change ctrl+ctrl for grabbing the mouse and keyboard or leave it as it.
+basically if you were to press both ctrl+ctrl you'd have control of your mouse and keyboard back to your host system again.
 
     <input type='evdev'>
 	      <source dev='/dev/input/by-id/MOUSE_NAME'/>

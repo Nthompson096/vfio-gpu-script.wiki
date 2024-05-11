@@ -242,6 +242,8 @@ then delete the entry with
 
 Install the scream driver, for windows 11/EFI you'll need to set the date to 2022 or earlier.
 
+for the driver to work you'll need to install the scream audio receiver
+
 Place this inside your XML:
 
 	  <shmem name='scream-ivshmem'>
